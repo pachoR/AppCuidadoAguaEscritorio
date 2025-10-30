@@ -9,6 +9,10 @@
 
 @interface ViewController : NSViewController
 
+@property (weak) IBOutlet NSDatePicker *datePicker;
+@property (weak) IBOutlet NSTextField *inputLabels;
+- (IBAction)stepper:(id)sender;
+@property (weak) IBOutlet NSButton *addLitters;
 
 @end
 

@@ -1,21 +1,22 @@
 PODS:
-  - AAChartKit (9.2.0)
+  - Charts (4.1.0):
+    - Charts/Core (= 4.1.0)
+  - Charts/Core (4.1.0):
+    - SwiftAlgorithms (~> 1.0)
+  - SwiftAlgorithms (1.0.0)
 
 DEPENDENCIES:
-  - AAChartKit (from `https://github.com/AAChartModel/AAChartKit.git`)
+  - Charts (~> 4.1.0)
 
-EXTERNAL SOURCES:
-  AAChartKit:
-    :git: https://github.com/AAChartModel/AAChartKit.git
-
-CHECKOUT OPTIONS:
-  AAChartKit:
-    :commit: 042b2dd81dc350128a7133230cbe8c09c8e4ec52
-    :git: https://github.com/AAChartModel/AAChartKit.git
+SPEC REPOS:
+  trunk:
+    - Charts
+    - SwiftAlgorithms
 
 SPEC CHECKSUMS:
-  AAChartKit: e3384633481b9e9727a10859649bef7782467ec2
+  Charts: ce0768268078eee0336f122c3c4ca248e4e204c5
+  SwiftAlgorithms: 38dda4731d19027fdeee1125f973111bf3386b53
 
-PODFILE CHECKSUM: 938459fa679a51a7078c4efc8157e27dcd0ef794
+PODFILE CHECKSUM: 7692c8d6a7fda3d34b836dd4551bdf4dad1ad7ec
 
 COCOAPODS: 1.16.2

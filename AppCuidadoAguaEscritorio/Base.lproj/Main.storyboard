@@ -678,7 +678,7 @@
                 <customObject id="YLy-65-1bz" customClass="NSFontManager"/>
                 <customObject id="Ady-hI-5gd" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="75" y="0.0"/>
+            <point key="canvasLocation" x="76" y="-109"/>
         </scene>
         <!--Window Controller-->
         <scene sceneID="R2V-B0-nI4">
@@ -699,20 +699,209 @@
                 </windowController>
                 <customObject id="Oky-zY-oP4" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="75" y="250"/>
+            <point key="canvasLocation" x="75" y="150"/>
+        </scene>
+        <!--View Stats-->
+        <scene sceneID="pIt-lf-BFI">
+            <objects>
+                <customObject id="xkR-EI-gaL" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+                <viewController id="tFQ-To-1Lv" customClass="ViewStats" sceneMemberID="viewController">
+                    <view key="view" id="WAw-ze-RWZ">
+                        <rect key="frame" x="0.0" y="0.0" width="760" height="630"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="u0W-fE-NCx">
+                                <rect key="frame" x="324" y="586" width="112" height="24"/>
+                                <textFieldCell key="cell" lineBreakMode="clipping" title="Estadísticas" id="4ze-6g-Wkp">
+                                    <font key="font" metaFont="system" size="20"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <segmentedControl verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Fa7-1j-zjr">
+                                <rect key="frame" x="297" y="547" width="162" height="24"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <segmentedCell key="cell" borderStyle="border" alignment="left" style="rounded" trackingMode="selectOne" id="uW8-sE-dWA">
+                                    <font key="font" metaFont="system"/>
+                                    <segments>
+                                        <segment label="Semanal" width="77"/>
+                                        <segment label="Mensual" width="76" selected="YES" tag="1"/>
+                                    </segments>
+                                </segmentedCell>
+                                <connections>
+                                    <action selector="semanalMensualSegment:" target="tFQ-To-1Lv" id="qFb-WK-tOy"/>
+                                </connections>
+                            </segmentedControl>
+                            <customView ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="pbk-iS-KMQ" customClass="BarChartView" customModule="Charts">
+                                <rect key="frame" x="30" y="46" width="700" height="465"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="700" id="O4g-cT-p49"/>
+                                </constraints>
+                            </customView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="u0W-fE-NCx" firstAttribute="top" secondItem="WAw-ze-RWZ" secondAttribute="top" constant="20" id="MiH-xr-3R2"/>
+                            <constraint firstItem="u0W-fE-NCx" firstAttribute="leading" secondItem="WAw-ze-RWZ" secondAttribute="leading" constant="326" id="QXA-fj-IAv"/>
+                            <constraint firstItem="pbk-iS-KMQ" firstAttribute="leading" secondItem="WAw-ze-RWZ" secondAttribute="leading" constant="30" id="S9o-nx-woO"/>
+                            <constraint firstAttribute="bottom" secondItem="pbk-iS-KMQ" secondAttribute="bottom" constant="40" id="g0d-NJ-4TD"/>
+                            <constraint firstAttribute="trailing" secondItem="pbk-iS-KMQ" secondAttribute="trailing" constant="30" id="k6E-C5-Kj4"/>
+                            <constraint firstAttribute="trailing" secondItem="u0W-fE-NCx" secondAttribute="trailing" constant="326" id="uvK-6k-rP7"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="chartView" destination="pbk-iS-KMQ" id="htW-g0-kJE"/>
+                    </connections>
+                </viewController>
+            </objects>
+            <point key="canvasLocation" x="-617" y="1657"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="hIz-AP-VOD">
             <objects>
                 <viewController id="XfG-lQ-9wD" customClass="ViewController" sceneMemberID="viewController">
-                    <view key="view" id="m2S-Jp-Qdl">
+                    <view key="view" id="m2S-Jp-Qdl" customClass="I">
+                        <rect key="frame" x="0.0" y="0.0" width="621" height="583"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <stackView distribution="fill" orientation="vertical" alignment="centerX" spacing="10" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mQh-lT-Vpm">
+                                <rect key="frame" x="141" y="473" width="339" height="80"/>
+                                <subviews>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="15" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dof-Uu-t3r">
+                                        <rect key="frame" x="39" y="30" width="262" height="50"/>
+                                        <subviews>
+                                            <datePicker verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gg6-Pv-Tbs">
+                                                <rect key="frame" x="0.0" y="5" width="162" height="44"/>
+                                                <datePickerCell key="cell" borderStyle="bezel" alignment="left" useCurrentDate="YES" id="wdt-Cj-Rsi">
+                                                    <font key="font" metaFont="system" size="25"/>
+                                                    <date key="date" timeIntervalSinceReferenceDate="783487608.71562696">
+                                                        <!--2025-10-30 03:26:48 +0000-->
+                                                    </date>
+                                                    <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                </datePickerCell>
+                                            </datePicker>
+                                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="e6h-V9-XcQ">
+                                                <rect key="frame" x="172" y="5" width="64" height="40"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="60" id="HRN-6e-Z5Z"/>
+                                                    <constraint firstAttribute="height" constant="40" id="xd7-po-xsN"/>
+                                                </constraints>
+                                                <textFieldCell key="cell" lineBreakMode="truncatingTail" alignment="center" title="0" id="qOi-1z-0Db">
+                                                    <font key="font" metaFont="system" size="30"/>
+                                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                </textFieldCell>
+                                            </textField>
+                                            <stepper horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="HyG-lP-oHP">
+                                                <rect key="frame" x="246" y="1" width="19" height="48"/>
+                                                <stepperCell key="cell" continuous="YES" alignment="left" maxValue="100" id="tRd-Dl-ZcW"/>
+                                                <connections>
+                                                    <action selector="stepper:" target="XfG-lQ-9wD" id="b9z-lC-2ku"/>
+                                                </connections>
+                                            </stepper>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="HyG-lP-oHP" firstAttribute="height" secondItem="Gg6-Pv-Tbs" secondAttribute="height" id="6lM-6i-GAH"/>
+                                            <constraint firstAttribute="height" constant="50" id="9OI-yz-GCY"/>
+                                            <constraint firstItem="e6h-V9-XcQ" firstAttribute="height" secondItem="Gg6-Pv-Tbs" secondAttribute="height" id="oMz-da-CuU"/>
+                                        </constraints>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0nf-aM-pD8">
+                                        <rect key="frame" x="-7" y="-7" width="353" height="32"/>
+                                        <buttonCell key="cell" type="push" title="Add" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pIG-TH-kVp">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                        </buttonCell>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="0nf-aM-pD8" secondAttribute="trailing" id="6lC-jb-Tuj"/>
+                                    <constraint firstItem="0nf-aM-pD8" firstAttribute="leading" secondItem="mQh-lT-Vpm" secondAttribute="leading" id="bYl-09-4gD"/>
+                                </constraints>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5qd-f5-oBn">
+                                <rect key="frame" x="34" y="13" width="100" height="32"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <buttonCell key="cell" type="push" title="Stats" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="m07-n3-GGM">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <segue destination="tFQ-To-1Lv" kind="show" id="EsD-Zv-MGh"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="mQh-lT-Vpm" secondAttribute="trailing" constant="141" id="Bap-60-j34"/>
+                            <constraint firstItem="mQh-lT-Vpm" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="30" id="QSs-9a-mtT"/>
+                            <constraint firstItem="mQh-lT-Vpm" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="141" id="YZ3-jq-ah6"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="addLitters" destination="0nf-aM-pD8" id="sdX-i5-mYF"/>
+                        <outlet property="datePicker" destination="Gg6-Pv-Tbs" id="LrA-u5-fqb"/>
+                        <outlet property="inputLabels" destination="e6h-V9-XcQ" id="i8O-Cq-oOF"/>
+                    </connections>
+                </viewController>
+                <customObject id="rPt-NT-nkU" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="75.5" y="804.5"/>
+        </scene>
+        <!--Window Controller-->
+        <scene sceneID="1tW-2J-aB8">
+            <objects>
+                <windowController id="qUh-WU-Clq" sceneMemberID="viewController">
+                    <window key="window" title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" id="cBz-Mv-IUT">
+                        <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+                        <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+                        <rect key="contentRect" x="245" y="298" width="480" height="270"/>
+                        <rect key="screenRect" x="0.0" y="0.0" width="1680" height="1019"/>
+                        <view key="contentView" id="LDM-ZI-T5j">
+                            <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </view>
+                        <connections>
+                            <outlet property="delegate" destination="qUh-WU-Clq" id="9Sy-Nj-9Ez"/>
+                        </connections>
+                    </window>
+                    <connections>
+                        <segue destination="Tgd-Ph-9aA" kind="relationship" relationship="window.shadowedContentViewController" id="4sG-bf-Zec"/>
+                    </connections>
+                </windowController>
+                <customObject id="L6H-ox-6j9" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="86" y="1498"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="IJz-kO-2KD">
+            <objects>
+                <viewController id="Tgd-Ph-9aA" sceneMemberID="viewController">
+                    <view key="view" id="TTz-VH-xWu">
                         <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </view>
                 </viewController>
-                <customObject id="rPt-NT-nkU" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+                <customObject id="f03-4h-dP9" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="75" y="655"/>
+            <point key="canvasLocation" x="793" y="1467"/>
         </scene>
     </scenes>
 </document>
