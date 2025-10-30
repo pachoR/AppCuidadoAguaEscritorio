@@ -5,13 +5,15 @@
 //  Created by Alejandro Francisco Ruiz Guerrero on 29/10/25.
 //
 
+#import "DatabaseManager.h"
 #import "ViewController.h"
 
 @implementation ViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-
+    DatabaseManager *dbManager = [DatabaseManager sharedInstance];
+    [dbManager createDatabaseIfNeeded];
     // Do any additional setup after loading the view.
 }
 
