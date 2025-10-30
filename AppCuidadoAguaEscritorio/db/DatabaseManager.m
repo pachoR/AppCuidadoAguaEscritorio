@@ -1,4 +1,5 @@
 #import "DatabaseManager.h"
+#import <sqlite3.h>
 
 @implementation DatabaseManager {
     sqlite3 *_database;
@@ -137,7 +138,7 @@
         return @[];
     }
     
-    NSString *query = @"SELECT id, cantidad, fecha FROM registro WHERE fecha BETWEEN ? AND ? ORDER BY fecha DESC";
+    NSString *query = @"SELECT id, cantidad, fecha FROM registro WHERE fecha BETWEEN ? AND ? ORDER BY fecha ASC";
     sqlite3_stmt *statement;
     NSMutableArray *registros = [NSMutableArray array];
     
@@ -236,6 +237,110 @@
     
     [self closeDatabase];
     return total;
+}
+
+#pragma mark - Métodos para Estadísticas
+
+- (NSArray *)getRegistrosUltimaSemana {
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSDate *hoy = [NSDate date];
+    NSDate *haceUnaSemana = [hoy dateByAddingTimeInterval:-7 * 24 * 60 * 60];
+    
+    NSString *fechaFin = [dateFormatter stringFromDate:hoy];
+    NSString *fechaInicio = [dateFormatter stringFromDate:haceUnaSemana];
+    
+    return [self getRegistrosBetweenFechaInicio:fechaInicio fechaFin:fechaFin];
+}
+
+- (NSArray *)getRegistrosUltimoMes {
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSDate *hoy = [NSDate date];
+    NSDate *haceUnMes = [hoy dateByAddingTimeInterval:-30 * 24 * 60 * 60];
+    
+    NSString *fechaFin = [dateFormatter stringFromDate:hoy];
+    NSString *fechaInicio = [dateFormatter stringFromDate:haceUnMes];
+    
+    return [self getRegistrosBetweenFechaInicio:fechaInicio fechaFin:fechaFin];
+}
+
+- (double)totalConsumidoUltimaSemana {
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSDate *hoy = [NSDate date];
+    NSDate *haceUnaSemana = [hoy dateByAddingTimeInterval:-7 * 24 * 60 * 60];
+    
+    NSString *fechaFin = [dateFormatter stringFromDate:hoy];
+    NSString *fechaInicio = [dateFormatter stringFromDate:haceUnaSemana];
+    
+    return [self totalConsumidoBetweenFechaInicio:fechaInicio fechaFin:fechaFin];
+}
+
+- (double)totalConsumidoUltimoMes {
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSDate *hoy = [NSDate date];
+    NSDate *haceUnMes = [hoy dateByAddingTimeInterval:-30 * 24 * 60 * 60];
+    
+    NSString *fechaFin = [dateFormatter stringFromDate:hoy];
+    NSString *fechaInicio = [dateFormatter stringFromDate:haceUnMes];
+    
+    return [self totalConsumidoBetweenFechaInicio:fechaInicio fechaFin:fechaFin];
+}
+
+- (NSDictionary *)consumoAgrupadoPorDiaUltimaSemana {
+    NSArray *registros = [self getRegistrosUltimaSemana];
+    NSMutableDictionary *consumoPorDia = [NSMutableDictionary dictionary];
+    
+    for (NSDictionary *registro in registros) {
+        NSString *fecha = registro[@"fecha"];
+        double cantidad = [registro[@"cantidad"] doubleValue];
+        
+        NSNumber *cantidadActual = consumoPorDia[fecha];
+        if (cantidadActual) {
+            consumoPorDia[fecha] = @(cantidadActual.doubleValue + cantidad);
+        } else {
+            consumoPorDia[fecha] = @(cantidad);
+        }
+    }
+    
+    return [consumoPorDia copy];
+}
+
+- (NSDictionary *)consumoAgrupadoPorSemanaUltimoMes {
+    NSArray *registros = [self getRegistrosUltimoMes];
+    NSMutableDictionary *consumoPorSemana = [NSMutableDictionary dictionary];
+    
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSCalendar *calendar = [NSCalendar currentCalendar];
+    
+    for (NSDictionary *registro in registros) {
+        NSString *fechaStr = registro[@"fecha"];
+        NSDate *fecha = [dateFormatter dateFromString:fechaStr];
+        double cantidad = [registro[@"cantidad"] doubleValue];
+        
+        if (!fecha) continue;
+        
+        NSDateComponents *components = [calendar components:NSCalendarUnitWeekOfYear fromDate:fecha];
+        NSInteger semana = components.weekOfYear;
+        NSString *claveSemana = [NSString stringWithFormat:@"Semana %ld", (long)semana];
+        
+        NSNumber *cantidadActual = consumoPorSemana[claveSemana];
+        if (cantidadActual) {
+            consumoPorSemana[claveSemana] = @(cantidadActual.doubleValue + cantidad);
+        } else {
+            consumoPorSemana[claveSemana] = @(cantidad);
+        }
+    }
+    
+    return [consumoPorSemana copy];
 }
 
 - (void)dealloc {

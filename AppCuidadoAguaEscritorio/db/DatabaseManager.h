@@ -1,5 +1,4 @@
 #import <Foundation/Foundation.h>
-#import <sqlite3.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -7,6 +6,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)sharedInstance;
 
+// Métodos básicos CRUD
 - (BOOL)createDatabaseIfNeeded;
 - (BOOL)insertRegistroWithCantidad:(double)cantidad fecha:(NSString *)fecha;
 - (NSArray *)getAllRegistros;
@@ -14,6 +14,14 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)updateRegistroWithId:(NSInteger)registroId cantidad:(double)cantidad fecha:(NSString *)fecha;
 - (BOOL)deleteRegistroWithId:(NSInteger)registroId;
 - (double)totalConsumidoBetweenFechaInicio:(NSString *)fechaInicio fechaFin:(NSString *)fechaFin;
+
+// Métodos para estadísticas
+- (NSArray *)getRegistrosUltimaSemana;
+- (NSArray *)getRegistrosUltimoMes;
+- (double)totalConsumidoUltimaSemana;
+- (double)totalConsumidoUltimoMes;
+- (NSDictionary *)consumoAgrupadoPorDiaUltimaSemana;
+- (NSDictionary *)consumoAgrupadoPorSemanaUltimoMes;
 
 @end
 
