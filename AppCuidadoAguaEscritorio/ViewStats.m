@@ -17,7 +17,7 @@
     }
     
     NSLog(@"✅ chartView is connected");
-    
+    self.periodSegment.selectedSegment = 0;
     [self setupChart];
     [self updateChartWithWeeklyData];
 }
@@ -28,30 +28,35 @@
     self.chartView.drawGridBackgroundEnabled = NO;
     self.chartView.drawBarShadowEnabled = NO;
     self.chartView.drawValueAboveBarEnabled = YES;
+    self.chartView.dragEnabled = YES;
+    self.chartView.pinchZoomEnabled = YES;
+    self.chartView.doubleTapToZoomEnabled = YES;
     
-    // Configurar eje X
+    // Configurar eje X - SIN ETIQUETAS
     ChartXAxis *xAxis = self.chartView.xAxis;
-    xAxis.labelPosition = XAxisLabelPositionBottom;
+    xAxis.enabled = YES;
+    xAxis.drawLabelsEnabled = NO; // ❌ NO mostrar etiquetas
     xAxis.drawGridLinesEnabled = NO;
+    xAxis.drawAxisLineEnabled = NO;
     xAxis.granularity = 1.0;
-    xAxis.labelCount = 7;
     
     // Configurar eje Y izquierdo
     ChartYAxis *leftAxis = self.chartView.leftAxis;
     leftAxis.drawGridLinesEnabled = YES;
+    leftAxis.gridColor = [NSColor colorWithWhite:0.9 alpha:1.0];
     leftAxis.axisMinimum = 0.0;
-    leftAxis.granularityEnabled = YES;
-    leftAxis.granularity = 20.0;
+    leftAxis.granularity = 5.0;
+    leftAxis.drawAxisLineEnabled = YES;
+    leftAxis.labelTextColor = [NSColor darkGrayColor];
     
     // Ocultar eje Y derecho
-    self.chartView.rightAxis.enabled = NO;
-    
-    // Configurar leyenda
+    self.chartView.rightAxis.enabled = YES;
     self.chartView.legend.enabled = YES;
     
     // No data text
-    self.chartView.noDataText = @"Cargando datos...";
+    self.chartView.noDataText = @"No hay datos disponibles";
     self.chartView.noDataFont = [NSFont systemFontOfSize:15];
+    self.chartView.noDataTextColor = [NSColor grayColor];
 }
 
 - (void)updateChartWithWeeklyData {
@@ -63,20 +68,13 @@
     // Obtener los últimos 7 días
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
     [dateFormatter setDateFormat:@"yyyy-MM-dd"];
-    NSDateFormatter *dayFormatter = [[NSDateFormatter alloc] init];
-    [dayFormatter setDateFormat:@"EEE"];
-    [dayFormatter setLocale:[[NSLocale alloc] initWithLocaleIdentifier:@"es"]];
     
-    NSMutableArray *days = [NSMutableArray array];
     NSMutableArray *values = [NSMutableArray array];
     
     // Generar array de los últimos 7 días
     for (int i = 6; i >= 0; i--) {
         NSDate *date = [[NSDate date] dateByAddingTimeInterval:-i * 24 * 60 * 60];
         NSString *dateKey = [dateFormatter stringFromDate:date];
-        NSString *dayName = [[dayFormatter stringFromDate:date] capitalizedString];
-        
-        [days addObject:dayName];
         
         // Buscar consumo para esta fecha
         NSNumber *consumo = consumoSemanal[dateKey];
@@ -87,93 +85,147 @@
         }
     }
     
-    NSLog(@"📈 Días: %@", days);
-    NSLog(@"📈 Valores: %@", values);
+    NSLog(@"📈 Valores semanales: %@", values);
     
+    // Crear entradas para BarChart
     NSMutableArray *dataEntries = [NSMutableArray array];
-    for (int i = 0; i < days.count; i++) {
+    for (int i = 0; i < values.count; i++) {
         BarChartDataEntry *entry = [[BarChartDataEntry alloc] initWithX:i y:[values[i] doubleValue]];
         [dataEntries addObject:entry];
     }
     
-    BarChartDataSet *dataSet = [[BarChartDataSet alloc] initWithEntries:dataEntries label:@"Consumo Diario (Litros)"];
+    // Crear dataset de BARRAS
+    BarChartDataSet *dataSet = [[BarChartDataSet alloc] initWithEntries:dataEntries label:@""];
     
-    dataSet.colors = @[[NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0]]; // Verde #4CAF50
-    dataSet.valueFont = [NSFont systemFontOfSize:12];
+    // Configurar colores de las barras
+    dataSet.colors = @[
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0], // Verde
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0],
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0],
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0],
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0],
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0],
+        [NSColor colorWithRed:0.30 green:0.69 blue:0.31 alpha:1.0]
+    ];
+    
+    dataSet.valueFont = [NSFont systemFontOfSize:11];
     dataSet.valueTextColor = [NSColor blackColor];
-    dataSet.drawValuesEnabled = YES;
+    dataSet.drawValuesEnabled = YES; // Mostrar valores encima de las barras
     
+    // Crear datos del gráfico de BARRAS
     BarChartData *data = [[BarChartData alloc] initWithDataSet:dataSet];
+    
+    // Configurar el ancho de las barras
+    data.barWidth = 0.6;
     
     self.chartView.data = data;
     
-    // Establecer etiquetas del eje X
-    self.chartView.xAxis.valueFormatter = [[ChartIndexAxisValueFormatter alloc] initWithValues:days];
-    
+    // Forzar actualización
     [self.chartView notifyDataSetChanged];
-    
-    NSLog(@"✅ Gráfico semanal actualizado con %lu entradas", (unsigned long)dataEntries.count);
-}
-
-- (void)updateChartWithMonthlyData {
-    DatabaseManager *dbManager = [DatabaseManager sharedInstance];
-    NSDictionary *consumoMensual = [dbManager consumoAgrupadoPorSemanaUltimoMes];
-    
-    NSLog(@"📊 Datos mensuales de la BD: %@", consumoMensual);
-    
-    // Ordenar las semanas
-    NSArray *sortedWeeks = [[consumoMensual allKeys] sortedArrayUsingSelector:@selector(compare:)];
-    NSMutableArray *months = [NSMutableArray array];
-    NSMutableArray *values = [NSMutableArray array];
-    
-    // Tomar las últimas 6 semanas o menos si no hay suficientes
-    NSInteger startIndex = MAX(0, (NSInteger)sortedWeeks.count - 6);
-    for (NSInteger i = startIndex; i < sortedWeeks.count; i++) {
-        NSString *week = sortedWeeks[i];
-        [months addObject:week];
-        [values addObject:consumoMensual[week]];
-    }
-    
-    // Si no hay datos, mostrar array vacío
-    if (months.count == 0) {
-        months = [@[@"Sem 1", @"Sem 2", @"Sem 3", @"Sem 4"] mutableCopy];
-        values = [@[@0, @0, @0, @0] mutableCopy];
-    }
-    
-    NSLog(@"📈 Semanas: %@", months);
-    NSLog(@"📈 Valores: %@", values);
-    
-    NSMutableArray *dataEntries = [NSMutableArray array];
-    for (int i = 0; i < months.count; i++) {
-        BarChartDataEntry *entry = [[BarChartDataEntry alloc] initWithX:i y:[values[i] doubleValue]];
-        [dataEntries addObject:entry];
-    }
-    
-    BarChartDataSet *dataSet = [[BarChartDataSet alloc] initWithEntries:dataEntries label:@"Consumo Semanal (Litros)"];
-    
-    dataSet.colors = @[[NSColor colorWithRed:0.13 green:0.59 blue:0.95 alpha:1.0]]; // Azul #2196F3
-    dataSet.valueFont = [NSFont systemFontOfSize:12];
-    dataSet.valueTextColor = [NSColor blackColor];
-    dataSet.drawValuesEnabled = YES;
-    
-    BarChartData *data = [[BarChartData alloc] initWithDataSet:dataSet];
-    self.chartView.data = data;
-    
-    // Establecer etiquetas del eje X
-    self.chartView.xAxis.valueFormatter = [[ChartIndexAxisValueFormatter alloc] initWithValues:months];
+    [self.chartView setNeedsDisplay:YES];
     
     // Animación
     [self.chartView animateWithYAxisDuration:1.0 easingOption:ChartEasingOptionEaseInOutQuart];
     
-    NSLog(@"✅ Gráfico mensual actualizado con %lu entradas", (unsigned long)dataEntries.count);
+    NSLog(@"✅ Gráfico semanal (barras) actualizado con %lu entradas", (unsigned long)dataEntries.count);
+}
+
+- (void)updateChartWithMonthlyData {
+    DatabaseManager *dbManager = [DatabaseManager sharedInstance];
+    NSDictionary *consumoDiario = [dbManager consumoAgrupadoPorDiaUltimos30Dias];
+    
+    NSLog(@"📊 Datos diarios de los últimos 30 días: %@", consumoDiario);
+    
+    // Crear arrays ordenados cronológicamente
+    NSMutableArray *allDates = [NSMutableArray array];
+    NSMutableArray *allValues = [NSMutableArray array];
+    
+    NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+    [formatter setDateFormat:@"MM/dd"];
+    
+    // Calcular el rango de fechas
+    NSCalendar *calendar = [NSCalendar currentCalendar];
+    NSDate *hoy = [NSDate date];
+    NSDate *hace30Dias = [hoy dateByAddingTimeInterval:-30 * 24 * 60 * 60];
+    
+    NSDate *currentDate = hace30Dias;
+    
+    // Llenar arrays con todas las fechas en orden cronológico
+    while ([currentDate compare:hoy] <= 0) {
+        NSString *dateString = [formatter stringFromDate:currentDate];
+        [allDates addObject:dateString];
+        
+        // Obtener el valor para esta fecha (0 si no existe)
+        NSNumber *valor = consumoDiario[dateString] ?: @0.0;
+        [allValues addObject:valor];
+        
+        currentDate = [calendar dateByAddingUnit:NSCalendarUnitDay value:1 toDate:currentDate options:0];
+    }
+    
+    NSLog(@"📈 Total de días: %lu", (unsigned long)allDates.count);
+    NSLog(@"📈 Último valor: %@ en %@", allValues.lastObject, allDates.lastObject);
+    
+    // Crear entradas para BarChart
+    NSMutableArray *dataEntries = [NSMutableArray array];
+    for (int i = 0; i < allDates.count; i++) {
+        double valor = [allValues[i] doubleValue];
+        BarChartDataEntry *entry = [[BarChartDataEntry alloc] initWithX:i y:valor];
+        [dataEntries addObject:entry];
+    }
+    
+    // VERIFICAR: ¿Tenemos datos?
+    if (dataEntries.count == 0) {
+        NSLog(@"❌ No hay entradas de datos para el gráfico");
+        return;
+    }
+    
+    NSLog(@"✅ Creando gráfico de BARRAS con %lu entradas", (unsigned long)dataEntries.count);
+    
+    // Crear dataset de BARRAS
+    BarChartDataSet *dataSet = [[BarChartDataSet alloc] initWithEntries:dataEntries label:@""];
+    
+    // Configurar colores - azul para datos mensuales
+    dataSet.colors = @[[NSColor colorWithRed:0.07 green:0.45 blue:0.87 alpha:1.0]]; // Azul
+    
+    dataSet.valueFont = [NSFont systemFontOfSize:9]; // Fuente más pequeña para muchos datos
+    dataSet.valueTextColor = [NSColor blackColor];
+    dataSet.drawValuesEnabled = NO; // Ocultar valores para no saturar (muchas barras)
+    
+    // Crear datos del gráfico de BARRAS
+    BarChartData *data = [[BarChartData alloc] initWithDataSet:dataSet];
+    
+    // Configurar el ancho de las barras para muchos datos
+    data.barWidth = 0.4;
+    
+    self.chartView.data = data;
+    
+    // Configurar eje X - SIN ETIQUETAS
+    self.chartView.xAxis.drawLabelsEnabled = NO;
+    self.chartView.xAxis.drawGridLinesEnabled = NO;
+    self.chartView.xAxis.drawAxisLineEnabled = NO;
+    
+    // Configurar eje Y
+    self.chartView.leftAxis.axisMinimum = 0.0;
+    self.chartView.leftAxis.granularity = 5.0;
+    
+    // Forzar actualización
+    [self.chartView notifyDataSetChanged];
+    [self.chartView setNeedsDisplay:YES];
+    
+    // Animación
+    [self.chartView animateWithYAxisDuration:1.2 easingOption:ChartEasingOptionEaseInOutCubic];
+    
+    NSLog(@"✅ Gráfico mensual (barras) configurado con %lu días", (unsigned long)dataEntries.count);
 }
 
 - (IBAction)semanalMensualSegment:(id)sender {
     NSSegmentedControl *segment = (NSSegmentedControl *)sender;
     
     if (segment.selectedSegment == 0) {
+        NSLog(@"📊 Cambiando a vista semanal");
         [self updateChartWithWeeklyData];
     } else {
+        NSLog(@"📊 Cambiando a vista mensual");
         [self updateChartWithMonthlyData];
     }
 }

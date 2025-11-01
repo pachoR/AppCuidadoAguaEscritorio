@@ -343,6 +343,101 @@
     return [consumoPorSemana copy];
 }
 
+- (double)totalConsumidoHoy {
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    NSString *hoy = [dateFormatter stringFromDate:[NSDate date]];
+    
+    return [self totalConsumidoBetweenFechaInicio:hoy fechaFin:hoy];
+}
+
+- (NSDictionary *)consumoAgrupadoPorDiaUltimos30Dias {
+    if (![self openDatabase]) {
+        return @{};
+    }
+    
+    // Calcular fechas: hoy y hace 30 días
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSDate *hoy = [NSDate date];
+    NSDate *hace30Dias = [hoy dateByAddingTimeInterval:-30 * 24 * 60 * 60];
+    
+    NSString *fechaInicio = [dateFormatter stringFromDate:hace30Dias];
+    NSString *fechaFin = [dateFormatter stringFromDate:hoy];
+    
+    NSLog(@"📅 Buscando registros desde %@ hasta %@", fechaInicio, fechaFin);
+    
+    // Query para obtener registros de los últimos 30 días
+    NSString *query = @"SELECT fecha, SUM(cantidad) as total FROM registro WHERE fecha BETWEEN ? AND ? GROUP BY fecha ORDER BY fecha ASC";
+    sqlite3_stmt *statement;
+    NSMutableDictionary *consumoPorDia = [NSMutableDictionary dictionary];
+    
+    if (sqlite3_prepare_v2(_database, [query UTF8String], -1, &statement, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(statement, 1, [fechaInicio UTF8String], -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(statement, 2, [fechaFin UTF8String], -1, SQLITE_TRANSIENT);
+        
+        while (sqlite3_step(statement) == SQLITE_ROW) {
+            const char *fechaChars = (const char *)sqlite3_column_text(statement, 0);
+            double total = sqlite3_column_double(statement, 1);
+            
+            if (fechaChars) {
+                NSString *fecha = [NSString stringWithUTF8String:fechaChars];
+                
+                // Convertir a formato de display más corto (MM/dd)
+                NSDate *fechaDate = [dateFormatter dateFromString:fecha];
+                NSDateFormatter *displayFormatter = [[NSDateFormatter alloc] init];
+                [displayFormatter setDateFormat:@"MM/dd"];
+                NSString *fechaDisplay = [displayFormatter stringFromDate:fechaDate];
+                
+                consumoPorDia[fechaDisplay] = @(total);
+                NSLog(@"📊 Día %@: %.2f litros", fechaDisplay, total);
+            }
+        }
+        sqlite3_finalize(statement);
+    } else {
+        NSLog(@"❌ Error en la consulta SQL");
+    }
+    
+    [self closeDatabase];
+    
+    // Completar los días faltantes con cero
+    NSMutableDictionary *consumoCompleto = [self completarDiasFaltantes:consumoPorDia desdeFecha:hace30Dias hastaFecha:hoy];
+    
+    return [consumoCompleto copy];
+}
+
+- (NSMutableDictionary *)completarDiasFaltantes:(NSDictionary *)consumoPorDia desdeFecha:(NSDate *)fechaInicio hastaFecha:(NSDate *)fechaFin {
+    NSMutableDictionary *consumoCompleto = [NSMutableDictionary dictionary];
+    
+    NSDateFormatter *displayFormatter = [[NSDateFormatter alloc] init];
+    [displayFormatter setDateFormat:@"MM/dd"];
+    
+    NSDateFormatter *dbFormatter = [[NSDateFormatter alloc] init];
+    [dbFormatter setDateFormat:@"yyyy-MM-dd"];
+    
+    NSCalendar *calendar = [NSCalendar currentCalendar];
+    NSDate *currentDate = [fechaInicio copy];
+    
+    // Iterar por cada día del rango
+    while ([currentDate compare:fechaFin] <= 0) {
+        NSString *fechaDisplay = [displayFormatter stringFromDate:currentDate];
+        NSString *fechaDB = [dbFormatter stringFromDate:currentDate];
+        
+        // Si existe consumo para este día, usarlo, sino cero
+        if (consumoPorDia[fechaDisplay]) {
+            consumoCompleto[fechaDisplay] = consumoPorDia[fechaDisplay];
+        } else {
+            consumoCompleto[fechaDisplay] = @0.0;
+        }
+        
+        // Avanzar al siguiente día
+        currentDate = [calendar dateByAddingUnit:NSCalendarUnitDay value:1 toDate:currentDate options:0];
+    }
+    
+    return consumoCompleto;
+}
+
 - (void)dealloc {
     [self closeDatabase];
 }

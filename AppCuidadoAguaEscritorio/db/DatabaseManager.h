@@ -14,6 +14,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)updateRegistroWithId:(NSInteger)registroId cantidad:(double)cantidad fecha:(NSString *)fecha;
 - (BOOL)deleteRegistroWithId:(NSInteger)registroId;
 - (double)totalConsumidoBetweenFechaInicio:(NSString *)fechaInicio fechaFin:(NSString *)fechaFin;
+- (double)totalConsumidoHoy;
+- (NSDictionary *)consumoAgrupadoPorDiaUltimos30Dias;
+- (NSMutableDictionary *)completarDiasFaltantes;
 
 // Métodos para estadísticas
 - (NSArray *)getRegistrosUltimaSemana;
