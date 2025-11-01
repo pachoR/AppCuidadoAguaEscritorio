@@ -701,11 +701,11 @@
             </objects>
             <point key="canvasLocation" x="75" y="150"/>
         </scene>
-        <!--View Stats-->
+        <!--Stats-->
         <scene sceneID="pIt-lf-BFI">
             <objects>
                 <customObject id="xkR-EI-gaL" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
-                <viewController id="tFQ-To-1Lv" customClass="ViewStats" sceneMemberID="viewController">
+                <viewController title="Stats" id="tFQ-To-1Lv" customClass="ViewStats" sceneMemberID="viewController">
                     <view key="view" id="WAw-ze-RWZ">
                         <rect key="frame" x="0.0" y="0.0" width="760" height="630"/>
                         <autoresizingMask key="autoresizingMask"/>
@@ -721,11 +721,11 @@
                             <segmentedControl verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Fa7-1j-zjr">
                                 <rect key="frame" x="297" y="547" width="162" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <segmentedCell key="cell" borderStyle="border" alignment="left" style="rounded" trackingMode="selectOne" id="uW8-sE-dWA">
+                                <segmentedCell key="cell" borderStyle="border" alignment="left" style="texturedRounded" trackingMode="selectOne" id="uW8-sE-dWA">
                                     <font key="font" metaFont="system"/>
                                     <segments>
                                         <segment label="Semanal" width="77"/>
-                                        <segment label="Mensual" width="76" selected="YES" tag="1"/>
+                                        <segment label="Mensual" width="76" tag="1"/>
                                     </segments>
                                 </segmentedCell>
                                 <connections>
@@ -764,45 +764,48 @@
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <stackView distribution="fill" orientation="vertical" alignment="centerX" spacing="10" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mQh-lT-Vpm">
-                                <rect key="frame" x="141" y="473" width="339" height="80"/>
+                                <rect key="frame" x="141" y="493" width="339" height="60"/>
                                 <subviews>
                                     <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="15" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dof-Uu-t3r">
-                                        <rect key="frame" x="39" y="30" width="262" height="50"/>
+                                        <rect key="frame" x="39" y="30" width="262" height="30"/>
                                         <subviews>
                                             <datePicker verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gg6-Pv-Tbs">
-                                                <rect key="frame" x="0.0" y="5" width="162" height="44"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="162" height="34"/>
                                                 <datePickerCell key="cell" borderStyle="bezel" alignment="left" useCurrentDate="YES" id="wdt-Cj-Rsi">
                                                     <font key="font" metaFont="system" size="25"/>
-                                                    <date key="date" timeIntervalSinceReferenceDate="783487608.71562696">
-                                                        <!--2025-10-30 03:26:48 +0000-->
+                                                    <date key="date" timeIntervalSinceReferenceDate="783714181.63380206">
+                                                        <!--2025-11-01 18:23:01 +0000-->
                                                     </date>
                                                     <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                     <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 </datePickerCell>
+                                                <connections>
+                                                    <action selector="datePickerChanged:" target="XfG-lQ-9wD" id="RYg-eQ-CCr"/>
+                                                </connections>
                                             </datePicker>
                                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="e6h-V9-XcQ">
-                                                <rect key="frame" x="172" y="5" width="64" height="40"/>
+                                                <rect key="frame" x="172" y="0.0" width="64" height="30"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="60" id="HRN-6e-Z5Z"/>
                                                     <constraint firstAttribute="height" constant="40" id="xd7-po-xsN"/>
                                                 </constraints>
                                                 <textFieldCell key="cell" lineBreakMode="truncatingTail" alignment="center" title="0" id="qOi-1z-0Db">
-                                                    <font key="font" metaFont="system" size="30"/>
+                                                    <font key="font" metaFont="system" size="26"/>
                                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                 </textFieldCell>
                                             </textField>
                                             <stepper horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="HyG-lP-oHP">
-                                                <rect key="frame" x="246" y="1" width="19" height="48"/>
+                                                <rect key="frame" x="246" y="-4" width="19" height="38"/>
                                                 <stepperCell key="cell" continuous="YES" alignment="left" maxValue="100" id="tRd-Dl-ZcW"/>
                                                 <connections>
-                                                    <action selector="stepper:" target="XfG-lQ-9wD" id="b9z-lC-2ku"/>
+                                                    <action selector="stepperValueChanged:" target="XfG-lQ-9wD" id="lXw-Ex-Ebq"/>
                                                 </connections>
                                             </stepper>
                                         </subviews>
                                         <constraints>
                                             <constraint firstItem="HyG-lP-oHP" firstAttribute="height" secondItem="Gg6-Pv-Tbs" secondAttribute="height" id="6lM-6i-GAH"/>
-                                            <constraint firstAttribute="height" constant="50" id="9OI-yz-GCY"/>
+                                            <constraint firstAttribute="height" constant="30" id="9OI-yz-GCY"/>
                                             <constraint firstItem="e6h-V9-XcQ" firstAttribute="height" secondItem="Gg6-Pv-Tbs" secondAttribute="height" id="oMz-da-CuU"/>
                                         </constraints>
                                         <visibilityPriorities>
@@ -818,9 +821,12 @@
                                     </stackView>
                                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0nf-aM-pD8">
                                         <rect key="frame" x="-7" y="-7" width="353" height="32"/>
-                                        <buttonCell key="cell" type="push" title="Add" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pIG-TH-kVp">
+                                        <buttonCell key="cell" type="push" title="Añadir" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pIG-TH-kVp">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
+                                            <connections>
+                                                <action selector="añadir:" target="XfG-lQ-9wD" id="pap-vi-wCo"/>
+                                            </connections>
                                         </buttonCell>
                                     </button>
                                 </subviews>
@@ -837,10 +843,68 @@
                                     <real value="3.4028234663852886e+38"/>
                                 </customSpacing>
                             </stackView>
-                            <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5qd-f5-oBn">
-                                <rect key="frame" x="34" y="13" width="100" height="32"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <buttonCell key="cell" type="push" title="Stats" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="m07-n3-GGM">
+                            <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="T23-ch-2DM">
+                                <rect key="frame" x="71" y="320" width="479" height="72"/>
+                                <subviews>
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="yXA-FB-uJb" userLabel="I">
+                                        <rect key="frame" x="-2" y="48" width="483" height="24"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="479" id="CcJ-yL-iET"/>
+                                        </constraints>
+                                        <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Gasto actual: 0" id="1pJ-VN-fmD">
+                                            <font key="font" metaFont="system" size="20"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="centerY" horizontalStackHuggingPriority="250" verticalStackHuggingPriority="250" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nu1-wd-xxy">
+                                        <rect key="frame" x="0.0" y="0.0" width="479" height="40"/>
+                                        <subviews>
+                                            <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="kqg-gS-V7N">
+                                                <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="40" id="9De-eN-tJk"/>
+                                                    <constraint firstAttribute="width" constant="40" id="vwJ-zw-W65"/>
+                                                </constraints>
+                                                <imageCell key="cell" controlSize="large" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="NSStatusAvailable" id="s32-Od-hnR"/>
+                                            </imageView>
+                                            <textField focusRingType="none" horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="o6a-PR-QKT">
+                                                <rect key="frame" x="46" y="0.0" width="435" height="40"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="40" id="qsz-wI-PuP"/>
+                                                </constraints>
+                                                <textFieldCell key="cell" controlSize="large" lineBreakMode="clipping" alignment="center" title="Status Saludable" id="44w-Q2-RMq">
+                                                    <font key="font" size="28" name="HelveticaNeue"/>
+                                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                </textFieldCell>
+                                            </textField>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="LdH-O4-KGc"/>
+                                        </constraints>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5qd-f5-oBn">
+                                <rect key="frame" x="32" y="31" width="93" height="32"/>
+                                <buttonCell key="cell" type="push" title="Mis datos" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="m07-n3-GGM">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                 </buttonCell>
@@ -848,60 +912,90 @@
                                     <segue destination="tFQ-To-1Lv" kind="show" id="EsD-Zv-MGh"/>
                                 </connections>
                             </button>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="elz-bj-urE">
+                                <rect key="frame" x="422" y="31" width="167" height="32"/>
+                                <buttonCell key="cell" type="push" title="Mis recomendaciones" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="J07-Wy-ySv">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <segue destination="Tgd-Ph-9aA" kind="popover" popoverAnchorView="elz-bj-urE" popoverBehavior="t" preferredEdge="maxY" id="aIf-ox-sax"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="mQh-lT-Vpm" secondAttribute="trailing" constant="141" id="Bap-60-j34"/>
+                            <constraint firstAttribute="trailing" secondItem="elz-bj-urE" secondAttribute="trailing" constant="39" id="I23-3U-vYg"/>
+                            <constraint firstAttribute="trailing" secondItem="T23-ch-2DM" secondAttribute="trailing" constant="71" id="LfZ-VP-FR7"/>
+                            <constraint firstItem="T23-ch-2DM" firstAttribute="top" secondItem="mQh-lT-Vpm" secondAttribute="bottom" constant="101" id="Mpc-hV-1TP"/>
                             <constraint firstItem="mQh-lT-Vpm" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="30" id="QSs-9a-mtT"/>
+                            <constraint firstAttribute="bottom" secondItem="elz-bj-urE" secondAttribute="bottom" constant="38" id="SfP-SU-Zbn"/>
                             <constraint firstItem="mQh-lT-Vpm" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="141" id="YZ3-jq-ah6"/>
+                            <constraint firstItem="5qd-f5-oBn" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="39" id="plt-6b-xfO"/>
+                            <constraint firstItem="T23-ch-2DM" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="71" id="qSp-gh-pwi"/>
+                            <constraint firstAttribute="bottom" secondItem="5qd-f5-oBn" secondAttribute="bottom" constant="38" id="tbt-21-6vg"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="addLitters" destination="0nf-aM-pD8" id="sdX-i5-mYF"/>
                         <outlet property="datePicker" destination="Gg6-Pv-Tbs" id="LrA-u5-fqb"/>
+                        <outlet property="gastoActualLabel" destination="yXA-FB-uJb" id="C4p-GD-b8r"/>
                         <outlet property="inputLabels" destination="e6h-V9-XcQ" id="i8O-Cq-oOF"/>
+                        <outlet property="statusImage" destination="kqg-gS-V7N" id="Dep-mw-Uua"/>
+                        <outlet property="statusLabel" destination="o6a-PR-QKT" id="fJc-nd-KDx"/>
+                        <outlet property="stepper" destination="HyG-lP-oHP" id="Wp1-kX-eyY"/>
                     </connections>
                 </viewController>
                 <customObject id="rPt-NT-nkU" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="75.5" y="804.5"/>
         </scene>
-        <!--Window Controller-->
-        <scene sceneID="1tW-2J-aB8">
-            <objects>
-                <windowController id="qUh-WU-Clq" sceneMemberID="viewController">
-                    <window key="window" title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" id="cBz-Mv-IUT">
-                        <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
-                        <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
-                        <rect key="contentRect" x="245" y="298" width="480" height="270"/>
-                        <rect key="screenRect" x="0.0" y="0.0" width="1680" height="1019"/>
-                        <view key="contentView" id="LDM-ZI-T5j">
-                            <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
-                            <autoresizingMask key="autoresizingMask"/>
-                        </view>
-                        <connections>
-                            <outlet property="delegate" destination="qUh-WU-Clq" id="9Sy-Nj-9Ez"/>
-                        </connections>
-                    </window>
-                    <connections>
-                        <segue destination="Tgd-Ph-9aA" kind="relationship" relationship="window.shadowedContentViewController" id="4sG-bf-Zec"/>
-                    </connections>
-                </windowController>
-                <customObject id="L6H-ox-6j9" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="86" y="1498"/>
-        </scene>
-        <!--View Controller-->
+        <!--View Recomendaciones-->
         <scene sceneID="IJz-kO-2KD">
             <objects>
-                <viewController id="Tgd-Ph-9aA" sceneMemberID="viewController">
+                <viewController id="Tgd-Ph-9aA" customClass="ViewRecomendaciones" sceneMemberID="viewController">
                     <view key="view" id="TTz-VH-xWu">
                         <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Oiv-xI-aSe">
+                                <rect key="frame" x="18" y="234" width="123" height="16"/>
+                                <textFieldCell key="cell" lineBreakMode="clipping" title="Recomendaciones: " id="QtW-FF-Nhx">
+                                    <font key="font" usesAppearanceFont="YES"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="t8B-3V-ToG">
+                                <rect key="frame" x="18" y="94" width="444" height="120"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="120" id="Moi-mW-SVN"/>
+                                </constraints>
+                                <textFieldCell key="cell" lineBreakMode="clipping" id="3r1-L6-91D">
+                                    <font key="font" usesAppearanceFont="YES"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="t8B-3V-ToG" firstAttribute="leading" secondItem="TTz-VH-xWu" secondAttribute="leading" constant="20" id="IoO-jn-ooC"/>
+                            <constraint firstAttribute="trailing" secondItem="t8B-3V-ToG" secondAttribute="trailing" constant="20" id="JDl-FE-uVq"/>
+                            <constraint firstItem="Oiv-xI-aSe" firstAttribute="top" secondItem="TTz-VH-xWu" secondAttribute="top" constant="20" id="Ldv-Tt-eNI"/>
+                            <constraint firstItem="t8B-3V-ToG" firstAttribute="top" secondItem="Oiv-xI-aSe" secondAttribute="bottom" constant="20" id="tWa-Bc-u75"/>
+                            <constraint firstItem="Oiv-xI-aSe" firstAttribute="leading" secondItem="TTz-VH-xWu" secondAttribute="leading" constant="20" id="vEe-Cf-hpN"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="textRecomendaciones" destination="t8B-3V-ToG" id="ubu-EV-t41"/>
+                    </connections>
                 </viewController>
                 <customObject id="f03-4h-dP9" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="793" y="1467"/>
+            <point key="canvasLocation" x="594" y="1506"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="NSStatusAvailable" width="16" height="16"/>
+    </resources>
 </document>

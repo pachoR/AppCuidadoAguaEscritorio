@@ -9,10 +9,16 @@
 
 @interface ViewController : NSViewController
 
+@property (weak) IBOutlet NSTextField *gastoActualLabel;
 @property (weak) IBOutlet NSDatePicker *datePicker;
 @property (weak) IBOutlet NSTextField *inputLabels;
-- (IBAction)stepper:(id)sender;
+- (IBAction)añadir:(id)sender;
 @property (weak) IBOutlet NSButton *addLitters;
+@property (weak) IBOutlet NSTextField *statusLabel;
+@property (weak) IBOutlet NSImageView *statusImage;
+@property (weak) IBOutlet NSStepper *stepper;
 
+- (IBAction)stepperValueChanged:(id)sender;
+- (IBAction)datePickerChanged:(id)sender;
 @end
 
